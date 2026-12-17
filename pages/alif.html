@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alif | Link in Bio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root { --bg: #fcf5e9; --red: #c4291c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--red); overflow-x: hidden;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* ===== HERO ===== */
+  .hero { position: relative; max-width: 1100px; margin: 0 auto; }
+  .stage { position: relative; aspect-ratio: 4 / 5; container-type: inline-size; overflow: hidden; }
+  .name {
+    position: absolute; top: 36%; left: 0; width: 100%; padding: 0 4%;
+    display: flex; justify-content: space-between;
+    font-size: 28cqw; font-weight: 400; line-height: 1;
+  }
+  .photo {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 84%;
+    object-fit: contain; object-position: center bottom;
+    filter: drop-shadow(0 0 18px #fff) drop-shadow(0 0 30px rgba(196,41,28,.18));
+  }
+  .tag { position: absolute; top: 8%; font-size: clamp(.75rem, 1.5vw, 1.5rem); }
+  .tl { left: 8%; }
+  .tr { right: 8%; }
+  .meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 20px 7% 0; font-size: clamp(.72rem, 1.2vw, 1.25rem);
+  }
+  .meta span { display: block; }
+  .course span { opacity: .5; letter-spacing: .32em; }
+  .fav { text-align: center; }
+  .fav span { font-size: .85em; }
+
+  /* Laptop / desktop: bilkul poster jaisa layout */
+  @media (min-width: 700px) {
+    .stage { aspect-ratio: 16 / 9; }
+    .name { top: 32%; padding: 0 9%; font-size: 19.5cqw; }
+    .meta { display: block; padding: 0; }
+    .meta p { position: absolute; }
+    .course { left: 10%; bottom: 26%; }
+    .fav { right: 8%; bottom: 21%; }
+  }
+
+  /* ===== LINKS ===== */
+  .links {
+    max-width: 440px; margin: 0 auto; text-align: center;
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 48px 22px calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  h2 { font-size: .8rem; font-weight: 400; letter-spacing: .35em; }
+  .icons { display: flex; justify-content: center; gap: 14px; margin: 6px 0 14px; }
+  .icons a {
+    width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--red);
+    display: grid; place-items: center; color: var(--red); font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .icons a:hover { background: var(--red); color: var(--bg); }
+  .pill {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 17px 24px; border-radius: 99px; font-size: .9rem;
+    background: var(--red); color: var(--bg); text-decoration: none;
+  }
+  .pill i { width: 22px; }
+  .pill:hover { filter: brightness(.88); }
+
+  /* Scroll reveal */
+  .rv { opacity: 0; translate: 0 22px; transition: opacity .6s, translate .6s; }
+  .rv.show { opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) { .rv { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stage">
+    <h1 class="name" aria-label="Alif"><span>A</span><span>L</span><span>I</span><span>F</span></h1>
+    <img class="photo" src="img.png" alt="Alif">
+    <p class="tag tl">16AUGUST</p>
+    <p class="tag tr">likes isolation</p>
+  </div>
+  <div class="meta">
+    <p class="course">INSTRUMENTATION<span>ENGINEERING</span></p>
+    <p class="fav">Fav line<span>I will meet Central Cee</span></p>
+  </div>
+</header>
+
+<main class="links">
+  <h2 class="rv">CONNECT WITH ME</h2>
+  <nav class="icons rv">
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="Snapchat"><i class="fa-brands fa-snapchat"></i></a>
+    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+  </nav>
+  <a class="pill rv" href="#"><i class="fa-brands fa-youtube"></i>YouTube<i class="fa-solid fa-arrow-right"></i></a>
+  <a class="pill rv" href="#"><i class="fa-brands fa-linkedin"></i>LinkedIn<i class="fa-solid fa-arrow-right"></i></a>
+  <a class="pill rv" href="#"><i class="fa-brands fa-whatsapp"></i>WhatsApp<i class="fa-solid fa-arrow-right"></i></a>
+  <a class="pill rv" href="#"><i class="fa-solid fa-globe"></i>Portfolio<i class="fa-solid fa-arrow-right"></i></a>
+  <a class="pill rv" href="#"><i class="fa-solid fa-envelope"></i>Email Me<i class="fa-solid fa-arrow-right"></i></a>
+</main>
+
+<script>
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
