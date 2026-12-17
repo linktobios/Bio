@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manish Kumar | Link in Bio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Allison&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-gradient: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E"), linear-gradient(180deg, #e6e8ed 0%, #dcdde2 100%);
+            --text-dark: #2f364b;
+            --text-muted: #55555a;
+            --gold-accent: #8c6d53;
+            
+            --glass: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.78);
+            --shadow-soft: 0 8px 30px rgba(31, 38, 135, 0.08);
+            --shadow-hover: 0 14px 40px rgba(31, 38, 135, 0.16);
+            --accent: #8c6d5f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            padding: 36px 22px 45px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ ENTRANCE ANIMATION UTILITY ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            animation: revealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .d1 { animation-delay: 0.08s; }
+        .d2 { animation-delay: 0.20s; }
+        .d3 { animation-delay: 0.34s; }
+        .d4 { animation-delay: 0.48s; }
+        .d5 { animation-delay: 0.62s; }
+        .d6 { animation-delay: 0.76s; }
+        .d7 { animation-delay: 0.90s; }
+        .d8 { animation-delay: 1.04s; }
+        .d9 { animation-delay: 1.18s; }
+
+        /* ================= POSTER HERO ================= */
+        .top-ministrante {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 3.5px;
+            text-transform: uppercase; margin-bottom: 30px;
+        }
+        .hero-stage {
+            --split-top: 46%;    /* CRE ATOR ko upar/neeche karo */
+            --name-size: 34cqw;  /* bade naam ka size */
+            position: relative; width: 100%; aspect-ratio: 1 / 1;
+            container-type: inline-size; margin-bottom: 30px;
+        }
+        .split {
+            position: absolute; z-index: 1; top: var(--split-top); width: 100%;
+            display: flex; justify-content: space-between;
+            font-size: 6.2cqw; font-weight: 800; letter-spacing: .35em; color: #8c6d5f;
+        }
+        .cutout {
+            position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: 86%;
+            object-fit: contain; object-position: center bottom;
+            /* neeche ka torn edge */
+            clip-path: polygon(0 0,100% 0,100% 90%,88% 94%,81% 90%,74% 95%,66% 92%,59% 98%,51% 93%,43% 97%,36% 91%,28% 96%,21% 92%,13% 97%,0 92%);
+        }
+        .name-front, .by {
+            position: absolute; z-index: 3; font-family: 'Allison', cursive;
+            font-weight: 400; line-height: 1; color: #384057; pointer-events: none;
+        }
+        .name-front { left: 0; bottom: 0; width: 100%; font-size: var(--name-size); }
+        .by { right: 5%; bottom: 27cqw; font-size: 12cqw; transform: rotate(-6deg); }
+
+        /* ================= EVENT / LIVE DETAILS ================= */
+        .event-subtitle {
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            color: #333a4f;
+            text-transform: uppercase;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+
+        .event-subtitle strong {
+            font-weight: 800;
+        }
+
+        .event-time {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #333a4f;
+            margin-bottom: 18px;
+        }
+
+        .event-time span {
+            color: #8c6d5f;
+        }
+
+        /* YouTube line */
+        .yt-banner-line {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            color: inherit; text-decoration: none; margin-bottom: 44px;
+        }
+        .yt-banner-line i { color: #ff0000; font-size: 1.5rem; }
+
+        /* ================= PILLS ================= */
+        .social-pills-section {
+            width: 100%;
+            margin-bottom: 26px;
+        }
+
+        .social-pills-title {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .social-pills-title::before,
+        .social-pills-title::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+            margin: 0 12px;
+        }
+
+        .social-pills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .social-pill-btn,
+        .link-btn {
+            background: var(--glass);
+            color: #2d2a2e;
+            text-decoration: none;
+            padding: 17px 22px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.32s ease,
+                        background 0.32s ease,
+                        border-color 0.32s ease;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shine sweep effect */
+        .social-pill-btn::before,
+        .link-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.65), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .social-pill-btn:hover,
+        .link-btn:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.75);
+            border-color: rgba(140, 109, 95, 0.28);
+        }
+
+        .social-pill-btn:hover::before,
+        .link-btn:hover::before {
+            left: 130%;
+        }
+
+        .social-pill-btn:active,
+        .link-btn:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        .social-pill-btn i,
+        .link-btn i {
+            font-size: 21px;
+            width: 34px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .social-pill-btn:hover i,
+        .link-btn:hover i {
+            transform: scale(1.18) rotate(-6deg);
+        }
+
+        .social-pill-btn span,
+        .link-btn span {
+            flex-grow: 1;
+            text-align: center;
+            padding-right: 34px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-link-container {
+            width: 100%;
+            margin-bottom: 36px;
+        }
+
+        .link-btn {
+            background: linear-gradient(135deg, rgba(140, 109, 95, 0.14), rgba(255, 255, 255, 0.35));
+            border: 1px solid rgba(140, 109, 95, 0.22);
+            font-weight: 600;
+        }
+
+        .link-btn i {
+            color: #FF0000;
+        }
+
+        .footer {
+            margin-top: 6px;
+            padding-top: 20px;
+            text-align: center;
+            width: 100%;
+            font-size: 0.75rem;
+            color: #6b6b70;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            font-weight: 400;
+            letter-spacing: 0.6px;
+        }
+
+        .footer span {
+            opacity: 0.75;
+        }
+
+        /* Icon brand colors */
+        .social-pill-btn .fa-instagram { color: #E4405F; }
+        .social-pill-btn .fa-youtube { color: #FF0000; }
+        .social-pill-btn .fa-facebook-f { color: #1877F2; }
+        .social-pill-btn .fa-threads { color: #000000; }
+        .social-pill-btn .fa-x-twitter { color: #000000; }
+        .social-pill-btn .fa-whatsapp { color: #25D366; }
+
+        /* Accessibility: reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="top-ministrante reveal d1">Instagram: @manish.io_</div>
+
+        <div class="hero-stage reveal d2">
+            <div class="split" aria-hidden="true"><span>CRE</span><span>ATOR</span></div>
+            <img class="cutout" src="img.png" alt="Manish Kumar">
+            <span class="by" aria-hidden="true">Kumar</span>
+            <h1 class="name-front" aria-label="Manish Kumar">Manish</h1>
+        </div>
+
+        <div class="event-subtitle reveal d3">DIGITAL <strong>VLOGGER</strong></div>
+        <div class="event-time reveal d4">LIFE &amp; <span>VLOGS</span></div>
+
+        <a class="yt-banner-line reveal d5" href="#">
+            <i class="fa-brands fa-youtube"></i>
+            <span>Manish Kumar</span>
+        </a>
+
+        <div class="social-pills-section reveal d7">
+            <div class="social-pills-title">✦ CONNECT WITH ME ✦</div>
+            <div class="social-pills-grid">
+                <a href="https://instagram.com/manish.io_" class="social-pill-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="#" class="social-pill-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+                <a href="#" class="social-pill-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="social-pill-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-threads"></i>
+                    <span>Threads</span>
+                </a>
+                <a href="#" class="social-pill-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <span>X (Twitter)</span>
+                </a>
+                <a href="https://wa.me/919693982501" class="social-pill-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="mailto:manishxyz659@gmail.com" class="social-pill-btn">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-link-container reveal d8">
+            <a href="#" class="link-btn">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Watch My Latest Vlog</span>
+            </a>
+        </div>
+
+        <div class="footer reveal d9">
+            <span>Developed by Manish</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
