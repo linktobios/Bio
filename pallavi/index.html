@@ -1712,6 +1712,8 @@
   var musicLbl = document.getElementById("musicLbl");
   var audioCtx = null, masterGain = null, delayNode = null, melodyTimer = null;
   var customAudio = new Audio(); customAudio.loop = true;
+ customAudio.src = "song.mp3";
+usingCustomSong = true;
   var usingCustomSong = false, musicPlaying = false, noteStep = 0;
   var musicUserStopped = false, musicLastTry = 0;
   /* soft romantic arpeggio: C - G - Am - F */
